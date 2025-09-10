@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+body {
+    font-family: 'figtree', sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Cores personalizadas baseadas no #784eca */
+.btn-custom {
+    background-color: #784eca;
+    border-color: #784eca;
+    color: white;
+}
+
+.btn-custom:hover {
+    background-color: #5d3aa2;
+    border-color: #5d3aa2;
+    color: white;
+}
+
+.btn-outline-custom {
+    color: #784eca;
+    border-color: #784eca;
+    background-color: transparent;
+}
+
+.btn-outline-custom:hover {
+    background-color: #784eca;
+    border-color: #784eca;
+    color: white;
+}
+
+/* Se quiser substituir a cor primary do Bootstrap pela sua cor personalizada */
+:root {
+    --bs-primary: #784eca;
+    --bs-primary-rgb: 120, 78, 202;
+}
+
+.btn-primary {
+    background-color: #784eca;
+    border-color: #784eca;
+}
+
+.btn-primary:hover {
+    background-color: #5d3aa2;
+    border-color: #5d3aa2;
+}
+
+.btn-outline-primary {
+    color: #784eca;
+    border-color: #784eca;
+}
+
+.btn-outline-primary:hover {
+    background-color: #784eca;
+    border-color: #784eca;
+    color: white;
+}
