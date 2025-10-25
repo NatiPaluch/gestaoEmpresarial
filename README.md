@@ -40,8 +40,8 @@ php artisan make:model Produto -m
 
 
 Estrutura da tabela clientes:
-- nome, sobrenome, cpf (unico), email (unico)
-- cep, logradouro, bairro, cidade, uf
+nome, sobrenome, cpf (unico), email (unico)
+cep, logradouro, bairro, cidade, uf
 
 Estrutura da tabela produtos:
 nome, descricao, preco, imagem 
@@ -97,10 +97,6 @@ Tutoriais e Exemplos Práticos
    https://laraveldaily.com/post/laravel-upload-file-store-public-disk
    Implementação de upload de imagens
 
- DigitalOcean - Laravel Storage
-   https://www.digitalocean.com/community/tutorials/how-to-set-up-a-laravel-application-with-nginx-on-ubuntu-20-04-pt
-   Configuração de storage 
-
  
 Laravel Tinker
     https://laravel.com/docs/10.x/artisan#tinker
@@ -111,18 +107,18 @@ Laravel Tinker
 Como Executar o Projeto
 
 1. Clone o repositório
-bash
+
 git clone [https://github.com/NatiPaluch/gestaoEmpresarial.git]
 cd gestao_empresarial
 
 
 2. Instale as dependências
-bash
+
 composer install
 
 
 3. Configure o ambiente
-bash
+
 cp .env.example .env
 php artisan key:generate
 
@@ -135,19 +131,19 @@ DB_PORT=3306
 DB_DATABASE=gestao_empresarial
 DB_USERNAME=seu_usuario
 DB_PASSWORD=sua_senha
-```
+
 
 5. Execute as migrations
-bash
+
 php artisan migrate
 
 
 6. Configure o storage link
-bash
+
 php artisan storage:link
 
 7. Execute o servidor
-bash
+
 php artisan serve
 
 Projeto acadêmico desenvolvido para fins educacionais, então sem pressão em galera (eu fingindo que alguem vai ver isso além do bona)
