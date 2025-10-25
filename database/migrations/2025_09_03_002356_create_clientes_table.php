@@ -11,11 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('clientes', function (Blueprint $table) {
+    Schema::create('clientes', function (Blueprint $table) {
+        
             $table->id();
-            $table->timestamps();
+            $table->string('nome');
+            $table->string('sobrenome');
+            $table->string('cpf', 14)->unique();
+            $table->string('email')->unique();
+            $table->string('cep', 9);
+            $table->string('logradouro');
+            $table->string('bairro');
+            $table->string('cidade');
+            $table->char('uf', 2);
+            $table->timestamps(); 
+            
         });
     }
+    
 
     /**
      * Reverse the migrations.

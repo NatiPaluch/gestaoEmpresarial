@@ -1,70 +1,102 @@
 @extends('layouts.app')
 
-@section('title', 'Criar Conta')
+@section('title', 'Cadastro de Cliente')
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="mb-0">Criar Nova Conta</h4>
-            </div>
-            <div class="card-body">
-                <form>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <x-input type="text" name="nome" label="Nome Completo" placeholder="Nome completo" />
-                        </div>
-                        <div class="col-md-6">
-                            <x-input type="text" name="empresa" label="Nome da Empresa" placeholder="Nome da sua empresa" />
-                        </div>
-                    </div>
-
-                    <x-input type="email" name="email" label="E-mail" placeholder="Seu e-mail" />
-                    
-                    <div class="row">
-                        <div class="col-md-6">
-                            <x-input type="password" name="password" label="Senha" placeholder="Crie uma senha segura" />
-                        </div>
-                        <div class="col-md-6">
-                            <x-input type="password" name="password_confirmation" label="Confirmar Senha" placeholder="Repita a senha" />
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <x-input type="tel" name="telefone" label="Telefone" placeholder="(47) 99999-9999" />
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="plano" class="form-label">Plano Escolhido</label>
-                                <select class="form-select" id="plano" name="plano">
-                                    <option selected>Selecione um plano</option>
-                                    <option value="basico">Básico - R$ 19,99/mês</option>
-                                    <option value="profissional">Profissional - R$ 59,99/mês</option>
-                                    <option value="empresarial">Empresarial - R$ 151,99/mês</option>
-                                </select>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Cadastro de Cliente</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('clientes.store') }}" method="POST">
+                        @csrf
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="nome" class="form-label">Nome</label>
+                                <input type="text" class="form-control" id="nome" name="nome" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="sobrenome" class="form-label">Sobrenome</label>
+                                <input type="text" class="form-control" id="sobrenome" name="sobrenome" required>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" id="termos">
-                        <label class="form-check-label" for="termos">
-                            Aceito os <a href="#">termos de uso</a> e <a href="#">política de privacidade</a>
-                        </label>
-                    </div>
-                    
-                    <div class="d-grid">
-                        <x-botao type="submit" cor="primary">Criar Conta</x-botao>
-                    </div>
-                    
-                    <div class="text-center mt-3">
-                        <p>Já tem uma conta? <a href="{{ route('login') }}">Faça login aqui</a></p>
-                    </div>
-                </form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="cpf" class="form-label">CPF</label>
+                                <input type="text" class="form-control" id="cpf" name="cpf" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cep" class="form-label">CEP</label>
+                            <input type="text" class="form-control" id="cep" name="cep" required onblur="pesquisarCEP()">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="logradouro" class="form-label">Logradouro</label>
+                            <input type="text" class="form-control" id="logradouro" name="logradouro" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="bairro" class="form-label">Bairro</label>
+                                <input type="text" class="form-control" id="bairro" name="bairro" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="cidade" class="form-label">Cidade</label>
+                                <input type="text" class="form-control" id="cidade" name="cidade" required>
+                            </div>
+                            <div class="col-md-2 mb-3">
+                                <label for="uf" class="form-label">UF</label>
+                                <input type="text" class="form-control" id="uf" name="uf" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Cadastrar</button>
+                        <a href="{{ route('admin.clientes.index') }}" class="btn btn-secondary">Ver Clientes</a>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+<script>
+function pesquisarCEP() {
+    const cep = document.getElementById('cep').value.replace(/\D/g, '');
+    
+    if (cep.length !== 8) {
+        alert('CEP inválido');
+        return;
+    }
+
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.erro) {
+                alert('CEP não encontrado');
+                return;
+            }
+
+            document.getElementById('logradouro').value = data.logradouro;
+            document.getElementById('bairro').value = data.bairro;
+            document.getElementById('cidade').value = data.localidade;
+            document.getElementById('uf').value = data.uf;
+        })
+        .catch(error => {
+            console.error('Erro ao buscar CEP:', error);
+            alert('Erro ao buscar CEP');
+        });
+}
+</script>
 @endsection
